@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lava Escape</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        
+        <div class="ui hidden">
+            <div>Ketinggian: <span id="score">0</span>m</div>
+            <div>Waktu: <span id="time">0</span>s</div>
+            <div>Player: <span id="currentPlayer" style="color: #FFD700;"></span></div>
+        </div>
+
+        <div class="controls hidden">
+            <div>WASD atau Panah untuk bergerak | SPACE untuk melompat </div>
+            <div>⚠️ HATI-HATI! Apa pun yang terkena = KEMATIAN!  ⚠️</div>
+        </div>
+
+        <div id="homeScreen" class="screen">
+            <h1>🔥 LAVA ESCAPE 🔥</h1>
+            <p class="subtitle">Selamatkan diri dari lava yang naik!</p>
+            <button class="btn" id="btnStart">MULAI</button>
+            <button class="btn btn-secondary" id="btnLeaderboard">PAPAN PERINGKAT</button>
+        </div>
+
+        <div id="tutorialScreen" class="screen hidden">
+            <h2>📖 CARA BERMAIN</h2>
+            
+            <div class="tutorial-section">
+                <h3>🎮 Controls</h3>
+                <p>• <span class="highlight">WASD</span> atau <span class="highlight">Tombol Panah</span> - Bergerak ke kiri/kanan</p>
+                <p>• <span class="highlight">SPACE</span> - Melompat</p>
+            </div>
+
+            <div class="tutorial-section">
+                <h3>🎯Tujuan</h3>
+                <p>Panjatlah setinggi mungkin sambil menghindari lava yang naik! Lompat dari satu platform ke platform lain dan bertahanlah selama mungkin.</p>
+            </div>
+
+            <div class="tutorial-section">
+                <h3>🚀 Power-Up: Jetpack</h3>
+                <p>• Cari <span class="highlight">🚀 Jetpack Emas</span> di platforms</p>
+                <p>• Durasi: <span class="highlight">~8 detik</span> selama terbang</p>
+                <p>• Otomatis menerbangkan Anda ke atas - tidak perlu melompat!</p>
+                <p>• Cocok untuk melarikan diri dari situasi berbahaya</p>
+            </div>
+
+            <div class="tutorial-section">
+                <h3>⚠️ Jenis Platforms</h3>
+                <p><span class="platform-demo platform-normal">NORMAL</span> - Platform yang aman dan stabil</p>
+                <p><span class="platform-demo platform-crumbling">RANTAH</span> - Rusak setelah diinjak</p>
+                <p><span class="platform-demo platform-moving">BERGERAK</span> - Bergerak ke kiri dan kanan</p>
+                <p><span class="platform-demo platform-trap">PERANGKAP</span> - Berubah warna: <span class="highlight">MERAH = KEMATIAN!</span></p>
+            </div>
+
+            <div class="tutorial-section">
+                <h3>💀 Bahaya</h3>
+                <p>• <span class="highlight">Lava yang Naik</span> - Jangan sampai terjebak!</p>
+                <p>• <span class="highlight">Platform Perangkap Merah</span> - Kematian instan saat merah</p>
+                <p>• <span class="highlight">Jatuh</span> -Jangan lewatkan lompatan Anda!</p>
+            </div>
+
+            <button class="btn" id="btnContinue">MELANJUTKAN</button>
+            <button class="btn btn-secondary" id="btnBackToHome1">KEMBALI</button>
+        </div>
+
+        <div id="usernameScreen" class="screen hidden">
+            <h2>✨MASUKKAN NAMA ANDA</h2>
+            <p>Siap ? Masukkan nama pengguna Anda!</p>
+            <input type="text" id="usernameInput" placeholder="Enter your name..." maxlength="15" autocomplete="off">
+            <br>
+            <button class="btn" id="startGameBtn" disabled>MULAI GAME</button>
+            <button class="btn btn-secondary" id="btnBackToTutorial">KEMBALI</button>
+        </div>
+
+        <div id="leaderboardScreen" class="screen hidden">
+            <h2>🏆 PAPAN PERINGKAT</h2>
+            <div class="leaderboard">
+                <div id="leaderboardListFull"></div>
+            </div>
+            <br>
+            <button class="btn" id="btnBackToHome2">KEMBALI KE MENU</button>
+        </div>
+
+        <div id="gameOver">
+            <h2>GAME OVER!</h2>
+            <div style="margin: 10px 0;">Player: <span id="finalPlayer" style="color: #FFD700; font-weight: bold;"></span></div>
+            <div>Ketinggian: <span id="finalScore">0</span>m</div>
+            <div>Waktu: <span id="finalTime">0</span>s</div>
+            <div class="leaderboard">
+                <h3>🏆 Papan Peringkat 5 Teratas</h3>
+                <div id="leaderboardList"></div>
+            </div>
+            <button class="btn" id="restartBtn">MAINKAN LAGI</button>
+            <button class="btn btn-secondary" id="btnHomeFromGameOver">BERANDA</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    
+    <audio id="bgMusic" src="bgSound/bgSound.mp3" loop></audio>
+    
+
+</body>
+</html>

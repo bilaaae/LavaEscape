@@ -1,0 +1,312 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(180deg, #87CEEB 0%, #FF6B35 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+
+        #gameContainer {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #gameCanvas {
+            background: linear-gradient(180deg, #87CEEB 0%, #FF4500 60%, #DC143C 100%);
+            display: block;
+        }
+
+        .ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            text-align: center;
+            font-size: 14px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+
+        /* Mobile Controls */
+        #mobileControls {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: none;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        #mobileControls.active {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 20px;
+        }
+
+        .mobile-btn {
+            pointer-events: auto;
+            background: rgba(255, 255, 255, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            touch-action: none;
+            user-select: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .mobile-btn:active {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0.95);
+        }
+
+        .dpad {
+            display: flex;
+            gap: 10px;
+        }
+
+        .mobile-btn.jump {
+            width: 80px;
+            height: 80px;
+            font-size: 28px;
+            background: rgba(255, 107, 53, 0.4);
+            border-color: rgba(255, 107, 53, 0.7);
+        }
+
+        .mobile-btn.jump:active {
+            background: rgba(255, 107, 53, 0.6);
+        }
+
+        @media (min-width: 768px) {
+            #mobileControls {
+                display: none !important;
+            }
+        }
+
+        .screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.95);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 30;
+            border: 3px solid #FFD700;
+            min-width: 400px;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        #homeScreen h1 {
+            color: #FF6B35;
+            margin-bottom: 10px;
+            font-size: 48px;
+            text-shadow: 4px 4px 8px rgba(255, 107, 53, 0.5);
+        }
+
+        #homeScreen .subtitle {
+            color: #FFD700;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        #tutorialScreen h2 {
+            color: #FF6B35;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .tutorial-section {
+            text-align: left;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #FFD700;
+        }
+
+        .tutorial-section h3 {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .tutorial-section p {
+            color: #ffffff;
+            line-height: 1.6;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .tutorial-section .highlight {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .platform-demo {
+            display: inline-block;
+            padding: 5px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .platform-normal { background: #4A4A4A; }
+        .platform-crumbling { background: #8B4513; }
+        .platform-moving { background: #4169E1; }
+        .platform-trap { background: #FF0000; }
+
+        #usernameScreen h2 {
+            color: #FF6B35;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+
+        #usernameScreen p {
+            color: #FFD700;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        #usernameInput {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #FF6B35;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #usernameInput:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #FF6B35, #FF4500);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #4A4A4A, #666666);
+        }
+
+        #gameOver {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+            z-index: 20;
+            border: 3px solid #FF6B35;
+            min-width: 350px;
+        }
+
+        #gameOver h2 {
+            color: #FF6B35;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .leaderboard {
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .leaderboard h3 {
+            color: #FFD700;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .leaderboard-item {
+            font-size: 14px;
+            margin: 5px 0;
+            padding: 8px;
+            background: rgba(255, 107, 53, 0.2);
+            border-radius: 5px;
+        }
+
+        .leaderboard-item .username {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .screen::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .screen::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .screen::-webkit-scrollbar-thumb {
+            background: #FF6B35;
+            border-radius: 10px;
+        }
+
+        .screen::-webkit-scrollbar-thumb:hover {
+            background: #FFD700;
+        }
